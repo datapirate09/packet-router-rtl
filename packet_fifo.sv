@@ -1,7 +1,7 @@
 module packet_fifo(input clk, input rst, input [17:0] write_entry, input write_enable,
     input read_enable, output logic [17:0] read_data, output logic fifo_full, 
     output logic fifo_empty, output logic packet_start, output logic packet_stop, 
-    output logic [1:0] packet_dest_addr);
+    output logic [3:0] packet_dest_addr);
 
     logic [17:0] fifo_storage [7:0]; //depth 8 for fifo
     logic [2:0] write_pointer;
@@ -38,7 +38,7 @@ module packet_fifo(input clk, input rst, input [17:0] write_entry, input write_e
     end
 
     always_comb begin
-        packet_dest_addr = 2'b00;
+        packet_dest_addr = 4'b0000;
         packet_start = 1'b0;
         packet_stop = 1'b0;
 
@@ -46,9 +46,15 @@ module packet_fifo(input clk, input rst, input [17:0] write_entry, input write_e
             packet_start = fifo_storage[read_pointer][16];
             packet_stop  = fifo_storage[read_pointer][17];
 
-            if (packet_start)
-                packet_dest_addr = fifo_storage[read_pointer][15:14];
+            if (packet_start) begin
+                case(fifo_storage[read_pointer][15:14]) 
+                    2'b00: packet_dest_addr = 4'b0001;
+                    2'b01: packet_dest_addr = 4'b0010;
+                    2'b10: packet_dest_addr = 4'b0100;
+                    2'b11: packet_dest_addr = 4'b1000;
+                    default: packet_dest_addr = 4'b0000;
+                endcase
+            end
         end
     end
-
 endmodule
