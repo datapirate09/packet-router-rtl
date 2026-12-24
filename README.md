@@ -10,7 +10,7 @@ The architecture uses independent input FIFOs, input FSMs, output arbiters, and 
 
 The block diagram shown below depicts the scenario for 1 input and 1 output. Hence one input fsm and one output arbiter have been represented. The same structure is replicated for each input and output in the 4x4 packet switch
 
-![4x4 Packet Switch](block_diagram/packet_router_single_block_diagram.png)
+![4x4 Packet Switch](block_diagram/packet_router_single_block_diagram.jpg)
 
 ## Architecture
 
